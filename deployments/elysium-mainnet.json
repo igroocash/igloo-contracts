@@ -1,0 +1,33 @@
+{
+  "chainId": 99901,
+  "contracts": {
+    "keccakHelper": {
+      "address": "0xBFDA185b867164FfB889697A06E5e52709816C6d",
+      "deploymentTransaction": "0xb90d3b6fd143f08da72a4fc7254116c23d1c57e02e5bb9b5385feb89091d7b7d",
+      "blockNumber": 18612447,
+      "blockHash": "0xaa60052a06b83d07a8b65c0a72dab1d52a6c7ccbf3f6ac83525f993876491056",
+      "runtimeHash": "0x4afb4435879cdf8e50474c7aab2bc3a679caed432550ad6dba64f509309a817b"
+    },
+    "verifier": {
+      "address": "0xC9E9a8B100011A7A145d50466aD7854A2b36E56F",
+      "deploymentTransaction": "0xc4c07d2206045a5f06ea9cbf004212cb189f224149fa10bcce49c49d596a2518",
+      "blockNumber": 18612460,
+      "blockHash": "0x5b88d761aad50bb66bf18ee42f64705d5d9492f16d3012907031b61f647f7d27",
+      "runtimeHash": "0xa95fcc5d19bc9155e369bd9a673c339a186dd410fd1ab281df714d460440afe7"
+    },
+    "keyBlobPublisher": {
+      "address": "0xc9e43BcBB5E6709BF6E723a3dF9CCBDEB840b636",
+      "deploymentTransaction": "0x9511472e9b65b50318fbc56c872b141dba96f07b5fe6156459aea9ac5a297135",
+      "blockNumber": 18612471,
+      "blockHash": "0xd547277664de9ac9b877150ce31752e31e945817a827d3d3faf7e5428e875bf1",
+      "runtimeHash": "0x4a3e255ba773dc8ee0e05a6335993942be1b7ceabace3ca4bd9399181f154d23"
+    },
+    "drandVerifier": {
+      "address": "0x8E5828914Ba607b988107842f07Cc85116411815",
+      "deploymentTransaction": "0x35c3b3115d0fe9a511641f049a9daf1057b69bfa4eb04b1c62f6fe05eb703a68",
+      "blockNumber": 18612481,
+      "blockHash": "0xae06e7221c202b94fce7a133e0f886e44ff6b5ea84b115be339e5f94938d1da7",
+      "runtimeHash": "0xf9542c34ba8be16b6a3b39684f9be085855b9c89c0fb07f2aa6243a7ec2d4046"
+    }
+  }
+}
