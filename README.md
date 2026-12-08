@@ -61,24 +61,24 @@ The linked session can read the linked account and prepare market or limit draft
 
 Four reusable contracts are deployed and finalized on Elysium mainnet, chain ID 99901. The [Elysium deployment record](deployments/elysium-mainnet.json) lists the Keccak helper, ML-DSA-44 verifier, key publisher and drand verifier with their deployment transactions, block hashes and runtime hashes. The bytecode command above covers the five HyperEVM entries.
 
-## Elysium revenue preview
+## Elysium staking and revenue
 
-Staking is closed. The token-bound staking, revenue splitter, draw and buyback contracts are prelaunch. The four Elysium deployments provide reusable primitives for this separate application.
+Staking opens on December 8, 2026 at 13:30 UTC on Elysium mainnet, chain ID 99901. The deployments below are finalized and their runtime bytecode has been checked. Automatic fee collection, buybacks and reward payouts are inactive.
 
-```text
-Collected Hyperliquid builder fees -> HyperEVM -> Relay -> Elysium HYPE
-Collected Igloo-token creator fees on Montra -----------> Elysium HYPE
-Attributed receipt -> source-specific ML-DSA proof -> revenue splitter
-    50%  Igloo treasury
-    20%  Igloo-token buyback and burn
-    24%  regular staking rewards
-     6%  one-winner staking draw
-```
+| Contract | What it does | Address |
+| --- | --- | --- |
+| [Staking](contracts/elysium/IglooStaking.sol) | Holds staked IGLOO, enforces locks and accounts for rewards | [`0x4CC0ba7A2775B3122e7443755B88ccF5DF7C7eDe`](https://elysium.kinetiq.xyz/explorer/address/0x4CC0ba7A2775B3122e7443755B88ccF5DF7C7eDe) |
+| [Draw](contracts/elysium/IglooDraw.sol) | Uses verified drand randomness to select one eligible wallet | [`0x16B5D4D3E6Fbc110Cf14f54094Df5d66fDeAE3e4`](https://elysium.kinetiq.xyz/explorer/address/0x16B5D4D3E6Fbc110Cf14f54094Df5d66fDeAE3e4) |
+| [Revenue splitter](contracts/elysium/IglooRevenueSplitter.sol) | Attributes and splits eligible HYPE receipts | [`0xC575213bbd58fCbe00c0Ce3F18E489Df73B27A53`](https://elysium.kinetiq.xyz/explorer/address/0xC575213bbd58fCbe00c0Ce3F18E489Df73B27A53) |
+| [Buyback and burn](contracts/elysium/IglooBuybackBurner.sol) | Buys IGLOO with funded HYPE and verifies the reduction in token supply | [`0x49b55362636c3F236fbd1fBdF75895766d9f2a39`](https://elysium.kinetiq.xyz/explorer/address/0x49b55362636c3F236fbd1fBdF75895766d9f2a39) |
+| [Montra swap adapter](contracts/elysium/IglooMontraBuybackAdapter.sol) | Routes the buyback through the IGLOO pool and delivers the purchase to the burner | [`0xAF8F52cC77F99B496937bC597C014bE700E74608`](https://elysium.kinetiq.xyz/explorer/address/0xAF8F52cC77F99B496937bC597C014bE700E74608) |
+| Relay ingress | Credits builder fee receipts arriving via Relay | [`0x367B00299D18597B7cfFd7EDc4EC17d0F25e36c0`](https://elysium.kinetiq.xyz/explorer/address/0x367B00299D18597B7cfFd7EDc4EC17d0F25e36c0) |
+| Montra ingress | Credits forwarded Montra creator fee receipts | [`0x269F2BDbdA873258D5C57aCDe4e8B3b127294Ad7`](https://elysium.kinetiq.xyz/explorer/address/0x269F2BDbdA873258D5C57aCDe4e8B3b127294Ad7) |
 
-The [splitter preview source](contracts/elysium/IglooRevenueSplitter.sol) emits the Relay marker and credits the received HYPE in one call. The receipt authorization binds the chain, splitter, deposit, source, sender, amount, receipt ID and expiry. After the source-specific signature is checked, the receipt can fund the split once. Only attributable, confirmed receipts count toward revenue.
+Staking uses the [IGLOO token on Elysium](https://elysium.kinetiq.xyz/explorer/address/0x06b80b2cE03F68a41cDae43B1C0F0C74b23e2983). The splitter routes eligible HYPE receipts once. It allocates 50% to the Igloo treasury, 24% to regular staking rewards, 6% to the one-winner staking draw and 20% to IGLOO buybacks and burns. Each eligible receipt requires a source-specific ML-DSA-44 authorization.
 
-The staking design uses 288 snapshots per 72-hour period, one every 15 minutes. Average stake is the sum of all snapshots divided by 288, including zero balances. Regular rewards are proportional to that average. Draw weights start at 1 and add an average-stake bonus up to 0.15, a time bonus up to 0.10 scaled by the share of occupied snapshots, and a lock bonus up to 0.20. The lock bonus averages the flexible, seven-day and 15-day rates (0, 0.10 and 0.20) across the staked balances in the snapshots. Each wallet's chance is its weight divided by total eligible weight, and its weight is capped at 1.45.
+Each staking period lasts 72 hours and uses 288 snapshots at 15-minute intervals. Regular rewards are proportional to the wallet's average stake, including zero-balance snapshots. Draw weights use average stake, time staked and lock choice. The draw uses a fixed future round of League of Entropy's drand evmnet beacon. A period with zero eligible HYPE has zero payout. [drand evmnet](https://docs.drand.love/developer/)
 
-At the cutoff, the stake inputs and funded pool are fixed. A prescribed future round of League of Entropy's three-second drand `evmnet` beacon supplies the draw. The Elysium verifier checks the beacon's classical BN254 BLS signature, the basis for publicly verifying the randomness. The draw maps that randomness to one wallet and awards it 20% of the staking pool. [drand evmnet](https://docs.drand.love/developer/)
+The [token-linked deployment record](deployments/elysium-staking.json) lists the creation transactions, canonical block hashes, and runtime hashes. Regular rewards are claimed from [Stake](https://app.igloo.cash/stake).
 
 © 2026 Igloo. [License](LICENSE) | [Attribution](NOTICE.md)

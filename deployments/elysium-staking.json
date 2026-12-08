@@ -1,0 +1,56 @@
+{
+  "chainId": 99901,
+  "token": "0x06b80b2cE03F68a41cDae43B1C0F0C74b23e2983",
+  "opensAt": "2026-12-08T13:30:00Z",
+  "contracts": [
+    {
+      "role": "draw",
+      "address": "0x16B5D4D3E6Fbc110Cf14f54094Df5d66fDeAE3e4",
+      "transaction": "0xa13e7d92da05458b358e27af44a91d430941e27653cc288a5089efb6cd8e9e32",
+      "block": 20077310,
+      "blockHash": "0x6ebdd16e1ffcf7a34900139bf5e718039eda1973961ae5ac218cb7a3dc40d71e",
+      "runtimeHash": "0x276d6cbe50c5e5c28eb0c30bc0bf8cdf922910a9f505e510d99c030d7fe5aa39",
+      "status": "finalized"
+    },
+    {
+      "role": "staking",
+      "address": "0x4CC0ba7A2775B3122e7443755B88ccF5DF7C7eDe",
+      "transaction": "0x4860733f9a8db0a34ca789945d74e24be938f8304a08537c87286efe889d35bf",
+      "block": 20077322,
+      "blockHash": "0xcc3c0738a0acec051bec1c6d1cea636114cf223b87d506f054effe1206f9e502",
+      "runtimeHash": "0x47bb6a289316223f2c1c650c67f28ef1721c7b6d26cb0ea91635400d03b7514a",
+      "status": "finalized"
+    },
+    {
+      "role": "adapter",
+      "address": "0xAF8F52cC77F99B496937bC597C014bE700E74608",
+      "transaction": "0x3aedf8ef6af744118a883c522a9b00c36c3b1d69c4fa8b6bced071883b4fbe1a",
+      "block": 20077334,
+      "blockHash": "0x5514fe9acb159364d54c7cf0182b2eaadee158e49fe69658bdbce7f03bb887ff",
+      "runtimeHash": "0xd50aa34f7be0748b19a12470ced6087e6bcefbabbd518c9f8d04b58c449283d9",
+      "status": "finalized"
+    },
+    {
+      "role": "burner",
+      "address": "0x49b55362636c3F236fbd1fBdF75895766d9f2a39",
+      "transaction": "0x5cddc3d9b23a2d3afe6d743a7e937d4cb9d8c9b6b5003b97bf54dcd5542d47c3",
+      "block": 20077347,
+      "blockHash": "0xf79629fc0a4b8175fd056ef20314d3c1ce2a3299cb6e754d9d60da7979beae02",
+      "runtimeHash": "0x6809adf8e983e13f41011b6efae59f60b2ddf9e3fc10f3a525262ca28cf1e450",
+      "status": "finalized"
+    },
+    {
+      "role": "splitter",
+      "address": "0xC575213bbd58fCbe00c0Ce3F18E489Df73B27A53",
+      "transaction": "0x2a8dc2677ea56e7046226540c2366cc2225211c46694f3d95027fb7650c8afa5",
+      "block": 20077359,
+      "blockHash": "0xa290df7cbed8dfd2759020ff1dd964c8b7995458208a4ff2db1d9f7b34d97622",
+      "runtimeHash": "0xdf9c5f690e8daf9c91e168b7c3e3b312e4bc1e537f00f56c601672df9e7d54a3",
+      "status": "finalized"
+    }
+  ],
+  "ingresses": {
+    "relay": "0x367B00299D18597B7cfFd7EDc4EC17d0F25e36c0",
+    "montra": "0x269F2BDbdA873258D5C57aCDe4e8B3b127294Ad7"
+  }
+}
